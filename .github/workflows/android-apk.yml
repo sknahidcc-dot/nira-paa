@@ -1,0 +1,70 @@
+name: Build NIRA Android Debug APK
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-debug-apk:
+    name: Build & Verify Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.10.2 with caching
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+          cache-read-only: false
+
+      - name: Validate Gradle configuration & run unit tests
+        run: gradle testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK output exists
+        id: verify_apk
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "ERROR: APK Build failed — $APK_PATH not found."
+            exit 1
+          fi
+          ls -lh "$APK_PATH"
+          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Upload NIRA Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIRA-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Report Build Summary
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "### NIRA Debug APK Build Succeeded" >> "$GITHUB_STEP_SUMMARY"
+            echo "Download **NIRA-debug-apk** from the Artifacts section above and install on your Android phone." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### NIRA Debug APK Build Failed" >> "$GITHUB_STEP_SUMMARY"
+            echo "Check the Gradle logs above for details." >> "$GITHUB_STEP_SUMMARY"
+          fi

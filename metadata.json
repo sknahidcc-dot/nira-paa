@@ -1,0 +1,6 @@
+{
+  "name": "NIRA — Personal AI Assistant",
+  "description": "Bengali-first autonomous personal AI assistant for Android with Google Calendar integration and automated GitHub APK build.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

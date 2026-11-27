@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-sans: "Noto Sans Bengali", "Outfit", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0A0D0C;
+    color: #E6ECE9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes nira-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes nira-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.nira-orb-breathe {
+  animation: nira-breathe 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nira-orb-orbit {
+  animation: nira-orbit 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nira-orb-breathe,
+  .nira-orb-orbit {
+    animation: none;
+  }
+}

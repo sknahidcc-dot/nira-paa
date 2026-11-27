@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NIRA</string>
+    <string name="app_full_name">NIRA — ব্যক্তিগত AI সহকারী</string>
+    <string name="accessibility_service_label">NIRA ব্রাউজার রিডার সহকারী</string>
+    <string name="accessibility_service_description">ব্যবহারকারীর অনুমতি সাপেক্ষে ডিফল্ট ব্রাউজারে খোলা ওয়েবপেজের দৃশ্যমান শিরোনাম ও লেখা পড়ে শোনানোর জন্য ব্যবহৃত হয়। কোনো পাসওয়ার্ড বা লগইন ফর্ম পড়া হয় না।</string>
+    <string name="voice_service_channel_name">NIRA ভয়েস সেশন</string>
+    <string name="voice_service_notification_title">NIRA শুনছে</string>
+    <string name="voice_service_notification_text">মাইক্রোফোন সক্রিয় রয়েছে। যেকোনো সময় বন্ধ করতে ট্যাপ করুন।</string>
+</resources>
